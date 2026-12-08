@@ -2,7 +2,7 @@
 
 [Usage and existing results](../README.md) · [Physical model and numerical checks](model-and-validation.md)
 
-Use this map when deciding which part of the comparison to inspect or change. The calculation starts with local numerical parameters. It does not require an observed orbit, catalogue download or external data service.
+Use this map to choose which part of the comparison to inspect or change. The calculation starts with local numerical parameters and generates a simulated orbit.
 
 ## Files and responsibilities
 
@@ -15,7 +15,7 @@ Use this map when deciding which part of the comparison to inspect or change. Th
 | [results/reference_20261203/](../results/reference_20261203/) | Selected saved numerical reference and figures |
 | [docs/contributions.md](contributions.md) | Existing contribution and preparation record |
 
-New generated output goes into the selected output directory, normally `results/generated/`, which is ignored by Git. Source defaults are in the Python module; there is no configuration-file loader.
+New output goes into the selected directory, normally `results/generated/`, which is ignored by Git. Set initial-orbit and planet parameters in the Python module; pass duration, sampling and tolerances on the command line.
 
 ## From parameters to a trajectory
 
@@ -23,16 +23,16 @@ New generated output goes into the selected output directory, normally `results/
 
 `gravitational_acceleration()` evaluates solar gravity and any selected Jupiter/Saturn terms. Planet positions come from `circular_planet_position()` and `circular_planet_positions()`. `right_hand_side()` supplies the state derivative for `dopri5_step()`; the other method uses `velocity_verlet_step()`. The integration drivers stop at requested output times and retain their step/function-call counts.
 
-The physical setup is a fixed Sun, massless comet and prescribed circular planets. Planetary trajectories are not evolved by a self-consistent N-body solver. Units are au, days and solar masses; the command-line duration and sampling interval use Julian years.
+The physical setup is a fixed Sun, massless comet and prescribed circular planets. Units are au, days and solar masses; the command-line duration and sampling interval use Julian years.
 
 ## From a trajectory to a check or figure
 
 - `orbital_elements()` and `system_diagnostics()` derive orbital quantities, distances and diagnostic arrays. Energy in a time-dependent planetary potential must be interpreted using the actual model.
 - `save_run()` calls `write_csv()` to save `time_years`, positions, velocities, orbital elements, planetary distances and diagnostic quantities. The method/force-condition names distinguish the CSV files.
 - `make_comparison_plots()` creates the orbit and orbital-element comparisons. `main()` saves model settings and summaries to `run_summary.json`.
-- `run_kepler_validation()` compares Sun-only Dormand–Prince integrations at several tolerances with `kepler_states()` and writes `validation_kepler.csv`. It is part of the calculation, not a separate automated test suite.
+- `run_kepler_validation()` compares Sun-only Dormand–Prince integrations at several tolerances with `kepler_states()` and writes `validation_kepler.csv` during the main calculation.
 
-The detailed two-body plotting script imports the model and **recomputes** both integrations over its own fixed 100-year interval. It writes `two_body_method_errors.csv` and figures; it does not simply redraw an earlier CSV and does not inherit the main command's `--years` setting.
+The detailed two-body plotting script imports the model and calculates both integrations over its own fixed 100-year interval. It writes `two_body_method_errors.csv` and figures. Its duration is set inside that script; the main command's `--years` argument applies to the main calculation.
 
 The closest-approach script instead reads `dopri5_sun_jupiter_saturn.csv` from its selected output directory. Its minimum is taken over saved samples. The main calculation must have produced that CSV first.
 

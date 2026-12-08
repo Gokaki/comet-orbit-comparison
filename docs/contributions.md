@@ -1,7 +1,7 @@
 # Contributions and versions
 
-This material comes from a computational physics course project. My presentation responsibility covers the question background, the model setup and validation of Dormand–Prince and velocity Verlet against a Kepler reference. The project used AI-assisted implementation and document preparation.
+I compared comet orbits computed with different numerical integration methods, checking numerical errors against the analytic solution of the Sun–comet two-body problem. The implementation and document preparation used AI assistance.
 
-The reference figures and selected trajectories were prepared for the December course presentation. The local portfolio copy was organised on 2026-12-07, with the calculation, plotting scripts, dependency versions and run instructions kept together. Packaging changes introduce portable output directories; the numerical equations and algorithms are retained.
+The repository includes the calculation, plotting scripts, dependency versions and reference trajectories. The 2026-12-07 reproduction matched the saved 100-year main-program summary and reproduced the two-body position errors reported in the [model notes](model-and-validation.md).
 
-The detailed mathematical and computational work can be inspected in the source and model notes. The example supports discussion of model assumptions, verification against an analytic solution, interpretation of numerical errors and scientific presentation.
+Use the source and model notes to follow the force assumptions, the analytic reference and the measured integration errors.

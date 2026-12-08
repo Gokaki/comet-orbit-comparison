@@ -4,7 +4,7 @@
 
 Positions are in au, time in days and masses in solar masses. One Julian year is 365.25 days. The Sun remains at the origin, the planet positions are analytic circular functions of time, and the comet is a massless test particle. The acceleration is the sum of the selected direct gravitational terms. The equations contain no indirect acceleration term.
 
-This is a prescribed-force course model. Planet trajectories do not respond to the comet or to one another. With moving planets, the comet moves in a time-dependent potential; the exported total-energy column therefore has a different interpretation from the conserved energy of the Sun-only problem.
+The prescribed planet trajectories are independent of the comet and of one another. With moving planets, the comet moves in a time-dependent potential. Interpret the exported total-energy column using that potential; energy is conserved in the Sun-only reference problem.
 
 The initial orbit has a semimajor axis of 9 au, eccentricity 0.6, longitude of periapsis 0 degrees and mean anomaly 180 degrees. Planet radii, phases and gravitational parameters are saved in `run_summary.json`.
 
@@ -24,4 +24,4 @@ The closest-approach image selects the minimum Jupiter distance among the saved 
 
 ## Reproduction on 2026-12-07
 
-The unmodified calculation was rerun using the bundled Python 3.12 environment, NumPy 2.3.5 and Matplotlib 3.11.1. All fields of the 100-year main-program summary matched the reference summary. The local packaging changes add portable output paths and output-directory arguments to the plotting scripts. These scripts were then run from the new directory and reproduced the two-body error values above.
+The calculation was rerun with Python 3.12, NumPy 2.3.5 and Matplotlib 3.11.1. All fields of the 100-year main-program summary matched the reference summary. The plotting scripts reproduced the two-body error values above in a separate output directory.
