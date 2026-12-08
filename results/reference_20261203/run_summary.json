@@ -1,0 +1,182 @@
+{
+  "unit_system": "au, day, solar mass",
+  "model": "fixed Sun at origin + analytic circular planets + massless comet",
+  "equation": "rddot = solar gravity + selected Jupiter and Saturn gravity",
+  "indirect_term": false,
+  "duration_years": 100.0,
+  "output_interval_years": 0.05,
+  "rtol": 1e-11,
+  "atol_position_au": 1e-13,
+  "atol_velocity_au_day": 1e-15,
+  "include_jupiter": true,
+  "include_saturn": true,
+  "integrators": [
+    "dopri5",
+    "velocity_verlet"
+  ],
+  "velocity_verlet_step_days": 1.0,
+  "conditions": [
+    "sun_only",
+    "sun_jupiter",
+    "sun_jupiter_saturn"
+  ],
+  "initial_orbital_elements": {
+    "a_au": 9.0,
+    "e": 0.6,
+    "varpi_deg": 0.0,
+    "mean_anomaly_deg": 180.0,
+    "q_au": 3.6,
+    "aphelion_distance_au": 14.4
+  },
+  "initial_state": {
+    "x_au": -14.4,
+    "y_au": 8.817456953860943e-16,
+    "vx_au_day": -4.388853212016909e-19,
+    "vy_au_day": -0.0028670164916595377
+  },
+  "mu_sun_au3_day2": 0.0002959122082841195,
+  "mu_jupiter_au3_day2": 2.825345825225792e-07,
+  "mu_saturn_au3_day2": 8.458960684356836e-08,
+  "jupiter_circular_radius_au": 5.2044,
+  "saturn_circular_radius_au": 9.5826,
+  "jupiter_phase_deg": 156.5448210124592,
+  "saturn_phase_deg": 0.0,
+  "method_summaries": {
+    "dopri5": {
+      "sun_only": {
+        "accepted_steps": 2925,
+        "rejected_steps": 4,
+        "rhs_calls": 20503,
+        "q_range_au": [
+          3.5999999999983636,
+          3.6000000000108816
+        ],
+        "e_range": [
+          0.5999999999998606,
+          0.6000000000126907
+        ],
+        "varpi_change_deg": 9.193461430694566e-10
+      },
+      "sun_jupiter": {
+        "accepted_steps": 2923,
+        "rejected_steps": 8,
+        "rhs_calls": 20517,
+        "q_range_au": [
+          3.5362567181789117,
+          3.602475180969546
+        ],
+        "e_range": [
+          0.5910763163008809,
+          0.6029760751100236
+        ],
+        "varpi_change_deg": -2.1919806982138734,
+        "minimum_jupiter_distance_au": 1.423518462106335
+      },
+      "sun_jupiter_saturn": {
+        "accepted_steps": 2921,
+        "rejected_steps": 11,
+        "rhs_calls": 20524,
+        "q_range_au": [
+          3.540598436490947,
+          3.6021706738449883
+        ],
+        "e_range": [
+          0.5887612968592567,
+          0.6030768125515638
+        ],
+        "varpi_change_deg": -2.067908624700041,
+        "minimum_jupiter_distance_au": 1.375415605117943,
+        "minimum_saturn_distance_au": 1.9855376404369647
+      }
+    },
+    "velocity_verlet": {
+      "sun_only": {
+        "accepted_steps": 38000,
+        "rejected_steps": 0,
+        "rhs_calls": 76000,
+        "q_range_au": [
+          3.5999998819791865,
+          3.600003442901625
+        ],
+        "e_range": [
+          0.5999984698229682,
+          0.6000000524537451
+        ],
+        "varpi_change_deg": -0.0006004713067181334
+      },
+      "sun_jupiter": {
+        "accepted_steps": 38000,
+        "rejected_steps": 0,
+        "rhs_calls": 76000,
+        "q_range_au": [
+          3.5362559441114643,
+          3.6024751649142845
+        ],
+        "e_range": [
+          0.5910762201748081,
+          0.602975112351479
+        ],
+        "varpi_change_deg": -2.192606447726329,
+        "minimum_jupiter_distance_au": 1.4235102252170853
+      },
+      "sun_jupiter_saturn": {
+        "accepted_steps": 38000,
+        "rejected_steps": 0,
+        "rhs_calls": 76000,
+        "q_range_au": [
+          3.5405975669551792,
+          3.6021706626943386
+        ],
+        "e_range": [
+          0.5887612507934209,
+          0.6030759633978474
+        ],
+        "varpi_change_deg": -2.0685493180598566,
+        "minimum_jupiter_distance_au": 1.375407252297694,
+        "minimum_saturn_distance_au": 1.9855911427541273
+      }
+    }
+  },
+  "dopri5_vs_velocity_verlet_final_position_difference_au": 8.869507768301268e-05,
+  "validation": [
+    {
+      "rtol": 1e-08,
+      "atol_position_au": 1e-10,
+      "atol_velocity_au_day": 1e-12,
+      "max_position_error_au": 8.039687873119624e-07,
+      "rmse_position_error_au": 2.217148311854775e-07,
+      "max_velocity_error_au_day": 1.5952675526309299e-09,
+      "relative_energy_drift": 3.1425729188619658e-09,
+      "relative_angular_momentum_drift": 2.0373942119968234e-10,
+      "accepted_steps": 2018,
+      "rejected_steps": 0,
+      "rhs_calls": 14126
+    },
+    {
+      "rtol": 1e-10,
+      "atol_position_au": 1e-12,
+      "atol_velocity_au_day": 1e-14,
+      "max_position_error_au": 7.071224999173301e-08,
+      "rmse_position_error_au": 1.9374239793948594e-08,
+      "max_velocity_error_au_day": 1.4021513254913552e-10,
+      "relative_energy_drift": 2.779705578686724e-10,
+      "relative_angular_momentum_drift": 4.0664385648149075e-11,
+      "accepted_steps": 2295,
+      "rejected_steps": 7,
+      "rhs_calls": 16114
+    },
+    {
+      "rtol": 1e-12,
+      "atol_position_au": 1e-14,
+      "atol_velocity_au_day": 1e-16,
+      "max_position_error_au": 1.0075457822940377e-09,
+      "rmse_position_error_au": 2.793110705507622e-10,
+      "max_velocity_error_au_day": 2.0038522676501088e-12,
+      "relative_energy_drift": 3.96817561935746e-12,
+      "relative_angular_momentum_drift": 7.198560157516067e-13,
+      "accepted_steps": 3544,
+      "rejected_steps": 8,
+      "rhs_calls": 24864
+    }
+  ]
+}
