@@ -79,4 +79,4 @@ On 2026-12-07, the main program was rerun for 100 years in a separate directory.
 
 ## About the project
 
-The implementation and document preparation used AI assistance. My presentation responsibility covered the physical question, model setup and comparison of the numerical methods against an analytic solution. The repository retains the corresponding calculation and figures so a reader can inspect those choices and checks. The saved reference and recorded reproduction described above are demonstrated calculations; comparisons with observations or a self-consistent planetary system would require additional work.
+The implementation and document preparation used AI assistance. I compared the physical models and numerical methods using an analytic solution to inspect integration error. The repository retains the corresponding calculation and figures so a reader can inspect those choices and checks. The saved reference and recorded reproduction described above are demonstrated calculations; comparisons with observations or a self-consistent planetary system would require additional work.
