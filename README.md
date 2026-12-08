@@ -4,7 +4,7 @@ A computational physics study comparing comet trajectories under different gravi
 
 [Architecture and file/data flow](docs/architecture.md)
 
-The question is practical: when an orbit changes, how much comes from the model and how much comes from the integration method? The project first checks the Sun-only problem against a Kepler orbit, then compares the same initial comet orbit with Jupiter and Saturn included.
+To distinguish a force-model change from integration error, first check the Sun-only orbit against the analytic Kepler solution. Then compare the same initial comet orbit with Jupiter and Saturn included.
 
 ![Comet trajectories under the selected gravitational conditions](results/reference_20261203/orbit_comparison_methods.png)
 
@@ -12,7 +12,7 @@ The question is practical: when an orbit changes, how much comes from the model 
 
 ## Who this helps and how to use it
 
-This is for readers comparing orbital models who need to decide whether a trajectory difference comes from a changed force model or numerical integration error. It provides a controlled example: the same initial comet state is used with different forces, while the Sun-only calculation has an analytic reference.
+Start with the saved results, then run a comparison using your chosen duration and sampling interval.
 
 1. Inspect the saved trajectory plot above and the [reference parameters](results/reference_20261203/run_summary.json). Note the fixed Sun, prescribed planetary motion and common initial orbit before comparing the curves.
 2. Read the two-body error plot below. It shows the numerical error for each method under the reference settings; it supplies a scale for interpreting the perturbed trajectories.
@@ -25,13 +25,13 @@ This is for readers comparing orbital models who need to decide whether a trajec
 | Sun-only model and solver tolerances | Compare numerical states with the Kepler solution | Position/velocity errors and conservation diagnostics |
 | Saved sampled trajectories | Select the closest sampled Jupiter approach | [Closest-approach view](results/reference_20261203/closest_approach_snapshot.png) |
 
-The [orbital-element plot](results/reference_20261203/orbital_elements_methods.png) makes gradual changes easier to inspect than an orbit outline alone. The closest-approach image refers to the minimum among saved samples; it is not a continuous-time event search.
+Use the [orbital-element plot](results/reference_20261203/orbital_elements_methods.png) to inspect changes in periapsis distance, eccentricity and direction. Read the closest-approach image as a minimum over the saved times.
 
 ## Choices that support comparison
 
 Keeping the initial conditions fixed isolates the force-model change. A separate analytic reference checks numerical error in the case where that reference applies. Shared plot scales make changes between force conditions visible. CSVs and a parameter summary keep those images connected to inspectable numerical values.
 
-Portable output-directory arguments separate calculation from the location of the original files. Fresh directories retain previous settings and results for the next comparison. The short installation check and saved reference figures let a reader inspect the workflow before choosing a longer run.
+Choose a fresh output directory for each comparison to keep its parameters and results together. Start with the short installation check before choosing a longer run.
 
 ## Run the comparison
 
@@ -46,7 +46,7 @@ python src/make_two_body_methods_validation.py --output-dir results/generated
 python src/make_closest_approach_figure.py --output-dir results/generated
 ```
 
-The first command produces trajectory CSV files, orbit and orbital-element plots, a validation table and a JSON summary of the parameters and results. The next commands produce the two-body error comparison and a view of the closest sampled approach to Jupiter. Use a new output directory to retain an earlier run.
+`comet_dopri.py` writes trajectory CSVs, orbit and orbital-element plots, a validation table and a JSON summary. The next commands produce the two-body error comparison and a view of the closest sampled approach to Jupiter. Use a new output directory to retain an earlier run.
 
 For a short installation check, run the first script with `--years 2 --output-interval-years 0.1` and a separate output directory. The full 100-year example makes the differences easier to see. The two-body plotting script uses its own fixed 100-year comparison.
 
@@ -79,4 +79,4 @@ On 2026-12-07, the main program was rerun for 100 years in a separate directory.
 
 ## About the project
 
-The implementation and document preparation used AI assistance. I compared the physical models and numerical methods using an analytic solution to inspect integration error. The repository retains the corresponding calculation and figures so a reader can inspect those choices and checks. The saved reference and recorded reproduction described above are demonstrated calculations; comparisons with observations or a self-consistent planetary system would require additional work.
+I compared the physical models and numerical methods, using the analytic Sun–comet solution to check integration error. The implementation and document preparation used AI assistance. The source, reference trajectories and figures record the settings and checks used in that comparison.
