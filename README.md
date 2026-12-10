@@ -79,4 +79,4 @@ On 2026-12-07, the main program was rerun for 100 years in a separate directory.
 
 ## About the project
 
-I compared the physical models and numerical methods, using the analytic Sun–comet solution to check integration error. The implementation and document preparation used AI assistance. The source, reference trajectories and figures record the settings and checks used in that comparison.
+I designed the comparison between physical models and numerical methods, using the analytic Sun–comet solution to check integration error. I chose what to compare and how to inspect the results. AI helped me write and check the calculation and plotting code and prepare the documentation. The source, reference trajectories and figures record the settings and checks used in that comparison.
